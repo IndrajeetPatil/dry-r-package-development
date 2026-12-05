@@ -79,9 +79,10 @@ repository:
 - If an automatic AI review (Codex, for the owner) runs on the PR, wait for
   its result instead of requesting one. Fix merited findings, reply to and
   resolve addressed threads, and continue until the review approves the
-  current head with no unresolved findings. Never write `@codex` anywhere in
-  a PR, even in backticks: it cancels the automatic review. Say "a Codex
-  review request" instead.
+  current head with no unresolved findings; if Codex chooses not to re-review
+  a small follow-up push, an earlier Codex thumbs-up with no findings still
+  counts. Never write `@codex` anywhere in a PR, even in backticks: it cancels
+  the automatic review. Say "a Codex review request" instead.
 
 - If Codex reports exhausted usage, take no workaround action: leave the PR
   open, do not merge, and report the review limit. CI work can still finish.
