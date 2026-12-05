@@ -36,7 +36,7 @@ author-meta: "Indrajeet Patil"
 date-meta: "2022-11-17"
 lang: "en"
 dir: "ltr"
-image: "media/social-media-card.webp"
+image: "media/social-media-card.png"
 image-alt: "Preview image for presentation about DRY (Don't Repeat Yourself) principle in R package development"
 canonical-url: "https://www.indrapatil.com/dry-r-package-development/"
 ---
