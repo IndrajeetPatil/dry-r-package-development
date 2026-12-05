@@ -16,64 +16,23 @@ Link to slides:
 
 <img src="media/simpsons.webp" width="50%" alt="Simpsons cartoon where a character is writing on the blackboard that they will not repeat themselves while repeating themselves by writing the same thing again and again" />
 
-## Development
+## Running locally
 
-This project uses R 4.6.2 or later (declared in `DESCRIPTION`), [Quarto](https://quarto.org/) for rendering slides, and [just](https://github.com/casey/just) as a command runner.
-
-### Prerequisites
-
-```bash
-# Install just (macOS)
-brew install just
-```
-
-### Setup
+Install [just](https://github.com/casey/just) (`brew install just` on macOS), then install the dependencies and preview the slides locally:
 
 ```bash
 just install
+just preview
 ```
 
-### Just Commands
+## Acknowledgements
 
-```bash
-just help     # Show all available commands
-just install  # Install R dependencies and Quarto extensions
-just sync     # Alias for install
-just update   # Update R dependencies
-just render   # Render slides to HTML
-just preview  # Start a live preview with auto-reload
-just open     # Alias for preview (live-reload dev server over localhost)
-just clean    # Remove generated files and caches
-just axe      # Preview with an accessibility report slide (accepts preview flags)
-just check    # Check the Quarto and R version setup
-just          # Install dependencies and start live-reload preview
-```
+The visual design uses a Solarized Light palette (see [DESIGN.md](DESIGN.md)). Third-party illustrations and memes remain the property of their respective copyright holders and are used for commentary and illustration.
 
-The `just axe` command activates the `a11y` profile for Quarto's accessibility report.
-For a headless audit, run `just axe --no-browser --port 8860`, then open that URL in a browser.
-Inspect the report and each slide, including fragments, scroll view, and keyboard navigation.
-Normal renders omit the audit payload and report. Use
-`QUARTO_PROFILE=a11y quarto render index.qmd` for an audit build without a preview server.
+## Licence
 
-### Accessibility
-
-`just install` and the shared CI workflow install the latest
-[`quarto-revealjs-a11y`](https://github.com/mcanouil/quarto-revealjs-a11y) directly
-from upstream with `quarto add mcanouil/quarto-revealjs-a11y --no-prompt`.
-The extension handles browser zoom, slide isolation, focus indicators, link
-underlines, reduced motion, and screen-reader announcements.
-
-The `accessibility.html` helper handles scrollable code, slide-menu focus,
-and vertical-slide semantics. The extension's slide-menu patch and accessibility
-settings panel are disabled because they introduce ARIA and contrast failures.
-
-Use `just axe` to inspect slides, fragments, and menu panels in presentation and
-scroll views. Normal builds omit the axe checker.
+Repository-authored material is released under the [CC0 1.0 Universal](LICENSE) licence. Third-party images keep their own licences and terms.
 
 ## Feedback
 
 Feedback and suggestions are welcome in [the issue tracker](https://github.com/IndrajeetPatil/dry-r-package-development/issues).
-
-### Read aloud
-
-Requires Quarto 1.11.9 or newer. `just install` installs the [Read Aloud extension](https://github.com/IndrajeetPatil/quarto-read-aloud). Select the speaker icon to hear the current slide’s notes, or the stop icon to cancel. Changing slides also stops speech. Voice availability depends on your browser and operating system.
