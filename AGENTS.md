@@ -47,16 +47,12 @@ the build.
 
 ## Learn from mistakes
 
-When a check fails, a reviewer raises a finding, or you notice a mistake in
-your own work, fix it, then ask what led you to it. If `AGENTS.md`, a skill,
-its scripts or templates, a prompt, or a doc gave missing, ambiguous, or
-wrong guidance, correct that guidance in the same pull request, stating the
-general rule rather than the incident. Never weaken a quality gate instead.
+When a check fails, a reviewer raises a finding, or you notice a mistake, fix
+it without weakening a quality gate. If `AGENTS.md`, a skill, a prompt, or a
+doc gave missing, ambiguous, or wrong guidance, update the general rule in the
+same pull request.
 
 ## Pull requests
-
-Follow these rules without relying on any instructions outside this
-repository:
 
 - Write every commit message and PR title as a Conventional Commit,
   `type(scope): description`, lowercase and imperative, with an allowed type
@@ -84,15 +80,14 @@ repository:
   counts. Never write `@codex` anywhere in a PR, even in backticks: it cancels
   the automatic review. Say "a Codex review request" instead.
 
-- If Codex reports exhausted usage, take no workaround action: leave the PR
-  open, do not merge, and report the review limit. CI work can still finish.
+- If Codex reports exhausted usage, leave the PR open, do not merge, and
+  report the review limit. CI work can still finish.
   Once usage refreshes, comment `@codex review` once; this is the only case
   that needs the comment.
 
-- Once CI is green and the review gate is met, squash-merge with the owner's
-  authenticated `gh` credentials, then verify the merged state. Recheck the
-  head, threads, and checks immediately before merging, and never bypass
-  branch protections.
+- Once CI is green and the review gate is met, recheck the current head,
+  threads, and checks immediately before squash-merging with the owner's
+  authenticated `gh` credentials, and never bypass branch protections.
 
 - Update a PR branch from `main` only to resolve conflicts or pick up a change
   the PR depends on, never just to bring it up to date.
@@ -100,7 +95,7 @@ repository:
 - Report local validation, hosted CI, review, and merge state separately. If
   an external blocker stops completion, leave the PR open and say so.
 
-# CI/CD
+## CI/CD
 
 - `.github/workflows/build-presentation.yaml` calls a reusable workflow from
   `IndrajeetPatil/workflows`: pushes to `main` build and deploy to GitHub
