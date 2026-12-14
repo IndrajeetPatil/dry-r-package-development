@@ -1,6 +1,6 @@
 # DRY R Package Development
 
-[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/dry-r-package-development/actions/workflows/build-presentation.yaml/badge.svg)](https://github.com/IndrajeetPatil/dry-r-package-development/actions/workflows/build-presentation.yaml)
+[![Build and Deploy Presentation](https://github.com/IndrajeetPatil/dry-r-package-development/actions/workflows/build-presentation-r.yaml/badge.svg)](https://github.com/IndrajeetPatil/dry-r-package-development/actions/workflows/build-presentation-r.yaml)
 
 This presentation contains tips on how to develop R packages without
 violating the DRY (Don't Repeat Yourself) Principle in

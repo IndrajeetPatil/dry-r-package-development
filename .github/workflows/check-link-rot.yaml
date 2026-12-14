@@ -1,4 +1,4 @@
-name: Check Link Rot
+name: check-link-rot
 
 on:
   push:

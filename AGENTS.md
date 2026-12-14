@@ -97,7 +97,7 @@ same pull request.
 
 ## CI/CD
 
-- `.github/workflows/build-presentation.yaml` calls a reusable workflow from
+- `.github/workflows/build-presentation-r.yaml` calls a reusable workflow from
   `IndrajeetPatil/workflows`: pushes to `main` build and deploy to GitHub
   Pages, pull requests build without deploying. Do not inline or modify that
   workflow here.
