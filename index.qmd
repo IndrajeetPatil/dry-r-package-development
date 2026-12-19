@@ -28,7 +28,11 @@ format:
 execute:
   echo: false
   eval: false
-keywords: ["software-engineering", "r-packages", "best-practices", "DRY"]
+keywords:
+  - "software-engineering"
+  - "r-packages"
+  - "best-practices"
+  - "DRY"
 description-meta: "Learn how to apply the DRY (Don't Repeat Yourself) principle to R package development. Covers documentation, vignette setup, unit testing, data management, dependency management, and exception handling to make your R packages more maintainable."
 license: "CC0 1.0 Universal"
 pagetitle: "DRY R Package Development"
