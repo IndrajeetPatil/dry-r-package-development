@@ -17,5 +17,5 @@ BugReports: https://github.com/IndrajeetPatil/dry-r-package-development/issues
 Depends:
     R (>= 4.6.2),
     fs (>= 2.1.0),
-    knitr (>= 1.52),
+    knitr (>= 1.53),
     quarto (>= 1.5.1)

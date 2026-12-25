@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-presentation-r:
-    uses: IndrajeetPatil/workflows/.github/workflows/build-presentation-r.yaml@a1e2a729cc8b8536b129a48233d2c4445de78f47 # v3.2.2
+    uses: IndrajeetPatil/workflows/.github/workflows/build-presentation-r.yaml@4695d226899770fda577d022f4514acc7a143fd2 # v4.0.1
     permissions:
       contents: read
       pages: write
