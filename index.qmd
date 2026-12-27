@@ -620,7 +620,7 @@ The file option lets knitr include material from an external source. A plain Mar
 
 ## Using non-child documents in package: Part-2 {.smaller}
 
-Include child document contents in multiple documentation locations.
+Include various file contents in multiple documentation locations.
 
 :::: {.columns}
 
@@ -646,7 +646,7 @@ Include child document contents in multiple documentation locations.
 #' @title Foo1
 #' @section Information:
 #'
-#' ```{r, file="man/md-fragments/fragment1.Rmd"}
+#' ```{asis, file="man/md-fragments/fragment1.md"}
 #' ```
 #'
 #' @example man/r-chunks/chunk1.R
@@ -1394,7 +1394,7 @@ The linked repositories show examples of shared fixtures and helpers in larger t
 
 # Exceptions
 
-Avoiding repetition when signaling exceptions
+Avoiding repetition when signalling exceptions.
 
 ::: {.notes}
 Exception handling is the next area where duplication can hide. A package needs consistent signals and messages across functions that enforce the same rule.
