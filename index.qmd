@@ -99,7 +99,7 @@ The DRY Principle states that:
 
 :::
 
-That is, you should not express the same thing in multiple places in multiple ways.
+That is, don't express the same thing in multiple places.
 
 :::
 
@@ -120,12 +120,11 @@ knitr::include_graphics("media/dry.gif")
 
 ## It's about *knowledge* and not just *code*
 
-The DRY principle is about duplication of knowledge.
-Thus, it applies to all programming entities that encode knowledge:
+DRY applies to everything that encodes knowledge. Don't duplicate:
 
-- You should not duplicate code.
-- You should not duplicate intent across code and comments.
-- You should not duplicate knowledge in data structures.
+- code
+- intent across code and comments
+- knowledge in data structures
 - ...
 
 :::
@@ -136,11 +135,9 @@ The DRY principle is about knowledge, rather than simply reducing line counts. H
 
 ## Benefits of DRY codebase {.smaller}
 
-- Duplicated code requires parallel changes in multiple places; DRY code eliminates this need.
+- Easier maintenance: update knowledge in one place, with no parallel changes.
 
-- Easier to maintain - update knowledge in one place only.
-
-- Routines developed to remove duplicated code can become general-purpose utilities.
+- Routines extracted to remove duplication can become general-purpose utilities.
 
 <br>
 
@@ -152,7 +149,7 @@ The DRY principle is about knowledge, rather than simply reducing line counts. H
 
 - Thomas, D., & Hunt, A. (2019). *The Pragmatic Programmer*. Addison-Wesley Professional. (**pp. 30-38**)
 
-- Understand distinction between DRY and [DAMP (Descriptive And Meaningful Phrases)](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)
+- DRY versus [DAMP (Descriptive And Meaningful Phrases)](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests)
 
 :::
 
@@ -205,7 +202,7 @@ Users consult different sources depending on context.
 
 . . .
 
-Including crucial information in only one place risks users missing it in certain contexts.
+Crucial information in only one place is easy to miss.
 
 ::: {.notes}
 Users arrive through help pages, vignettes, the README, and the package website. These surfaces serve different purposes, but they often share information such as installation instructions or parameter descriptions.
@@ -217,7 +214,7 @@ Users arrive through help pages, vignettes, the README, and the package website.
 
 ::: {.column width='40%'}
 
-Some documentation is important enough to be included in multiple places (e.g. in the function documentation and in a vignette).
+Some documentation belongs in multiple places (e.g. in the manual and in a vignette).
 
 <br>
 
@@ -258,7 +255,7 @@ graph LR
 
 . . .
 
-Information is stored *once* in child documents and reused *multiple* times across parents.
+Store information *once* in child documents and reuse it across *multiple* parents.
 
 ::: {.notes}
 A knitr child document is a reusable document fragment that is rendered as part of a parent. The child option names the file to include, and the fragment is evaluated in the parent's rendering environment.
@@ -305,11 +302,10 @@ This is some crucial information to be repeated across documentation.
 
 ## Tips
 
-- Include as many child documents as needed.
 - Child documents are standard `.Rmd` files with full `.Rmd` capabilities.
-- You can choose a different name for the folder containing child documents (e.g. `rmd-fragments`).
-- Make sure to include `Roxygen: list(markdown = TRUE)` field in the `DESCRIPTION` file.
-- The child documents will not pose a problem either for `R CMD check` or for `{pkgdown}` website.
+- The folder name is up to you (e.g. `rmd-fragments`).
+- Include `Roxygen: list(markdown = TRUE)` in the `DESCRIPTION` file.
+- Child documents cause no problems for `R CMD check` or `{pkgdown}`.
 
 :::
 
@@ -438,7 +434,7 @@ foo1 <- function() { ... }
 
 :::{.callout-important}
 
-The underlying assumption here is that you are using [`{roxygen2}`](https://roxygen2.r-lib.org/) to generate package documentation.
+This assumes you use [`{roxygen2}`](https://roxygen2.r-lib.org/) to generate documentation.
 
 :::
 
@@ -448,7 +444,7 @@ Function documentation can include that shared material too. The example places 
 
 ## What about non-child documents? {.smaller}
 
-You can include contents from **any** file in `.Rmd`, not just a child document!
+An `.Rmd` can include contents from **any** file, not just a child document!
 
 ```{mermaid}
 %%| eval: true
@@ -665,7 +661,7 @@ foo1 <- function() { ... }
 
 :::{.callout-important}
 
-The underlying assumption here is that you are using [`{roxygen2}`](https://roxygen2.r-lib.org/) to generate package documentation.
+This assumes you use [`{roxygen2}`](https://roxygen2.r-lib.org/) to generate documentation.
 
 :::
 
@@ -679,17 +675,17 @@ Roxygen documentation can reuse external prose and example code as well. The exa
 
 ## Summary on how to repeat documentation
 
-If you are overwhelmed by this section, note that you actually need to remember only the following rules:
+You only need to remember these rules:
 
-- Store reusable document files in the `/man` folder.
+- Store reusable files in the `man/` folder.
 
-- When you wish to include their contents, provide paths to these files **relative** to the document you are linking from.
+- Provide file paths **relative** to the including document.
 
-- If it's a child `.Rmd` document, use the `child` option to include its contents.
+- For `.Rmd` files, use the `child` option.
 
-- If it's not an `.Rmd` document, use the `file` option to include its contents and use appropriate `{knitr}` engine. To see available engines, run `names(knitr::knit_engines$get())`.
+- For other files, use the `file` option with the appropriate `{knitr}` engine (see `names(knitr::knit_engines$get())`).
 
-- For function documentation, prefer `{roxygen2}`'s reuse tags when the repeated content already belongs to another topic: `@inheritParams`, `@inheritSection`, `@inheritDotParams`, or `@inherit` for several fields at once. Use `@describeIn` or `@rdname` when related functions should share one help page.
+- To reuse content from another help topic, prefer `{roxygen2}` tags: `@inheritParams`, `@inheritSection`, `@inheritDotParams`, or `@inherit` for several fields. Use `@describeIn` or `@rdname` to share one help page across related functions.
 
 :::
 
@@ -699,7 +695,7 @@ For document fragments, choose between rendering a child document and including 
 
 ## Self-study {aria-label="Self-study: Documentation"}
 
-Example packages that use reusable component documents to repeat documentation.
+Packages that reuse documentation fragments:
 
 - [`{pkgdown}`](https://github.com/r-lib/pkgdown/tree/v2.0.9/man/rmd-fragments) (pinned to `v2.0.9`: the fragments were removed upstream after that release)
 
@@ -719,9 +715,7 @@ Vignette setup is another common source of repetition. Several articles may need
 
 ## Setup chunks in vignettes {.smaller}
 
-Setup chunks for vignettes often contain duplication.
-
-Some setup code is identical across vignettes.
+Setup code is often identical across vignettes.
 
 <br>
 
@@ -797,7 +791,7 @@ If every vignette carries its own setup block, changing a shared option means ed
 
 ::: {.column width='60%'}
 
-Avoid this by moving **common** setup to a script and sourcing it from vignettes. If you have many reusable artefacts, store scripts in a `/setup` folder.
+Move **common** setup to a script and source it from vignettes. For many reusable artefacts, use a `setup/` folder.
 
 :::
 
@@ -901,7 +895,7 @@ A common setup file gives each vignette a single place from which to load its co
 
 ## Self-study {aria-label="Self-study: Vignette setup"}
 
-Packages in the wild that use this trick.
+A package that shares its vignette setup:
 
 - [`{dm}`](https://github.com/cynkra/dm/blob/main/vignettes/setup/setup.R)
 
@@ -923,7 +917,7 @@ Create new datasets when existing ones don't illustrate your functions well.
 
 . . .
 
-Using dataset `exdat` with function `foo()` in examples, vignettes, and README requires defining it *multiple* times.
+Using `exdat` with `foo()` in examples, vignettes, and README means defining it *multiple* times.
 
 :::: {.columns}
 
@@ -1110,7 +1104,7 @@ The example dataset is used in a function example, a vignette, and the README. W
 
 ## Self-study {aria-label="Self-study: Data"}
 
-Examples of R packages that define datasets and use them repeatedly.
+Packages that define datasets once and reuse them:
 
 - [`{ggstatsplot}`](https://github.com/IndrajeetPatil/ggstatsplot)
 
@@ -1150,7 +1144,7 @@ Testing functions with a **range of inputs** often recycles test patterns.
 
 ## Not DRY
 
-But such recycling violates the DRY principle. How can you avoid this?
+How can you avoid this repetition?
 
 :::
 
@@ -1243,7 +1237,7 @@ patrick::with_parameters_test_that(
 
 ## Combinatorial explosion
 
-The parametrized version may not seem impressive for this simple example, but it becomes exceedingly useful when there is a combinatorial explosion of possibilities. Creating each such test manually is cumbersome and error-prone.
+Parametrized tests pay off when input combinations explode, and writing each test by hand becomes cumbersome and error-prone.
 
 :::
 
@@ -1253,7 +1247,7 @@ The patrick example separates a test function from the data describing its cases
 
 ## Repeated usage of testing datasets {.smaller}
 
-Like *user*-facing datasets, define *developer*-facing test datasets once and reuse them across multiple tests.
+Like *user*-facing datasets, define *developer*-facing test datasets once and reuse them.
 
 . . . 
 
@@ -1299,10 +1293,7 @@ Either location works for saving datasets.
 
 ## Save the script!
 
-Always save the script used to create datasets. This script:
-
-- acts as documentation for the datasets
-- makes it easy to modify the datasets in the future (if needed)
+The script that creates the datasets documents them and makes them easy to modify.
 
 :::
 
@@ -1312,7 +1303,7 @@ Public example data and internal test fixtures have different audiences. Tests m
 
 ## Using test datasets {.smaller}
 
-Without stored datasets, datasets are defined **multiple** times across test files.
+Without saved datasets, define them **multiple** times across test files.
 
 :::: {.columns}
 
@@ -1381,7 +1372,7 @@ foo2(testdat1)
 
 :::{.callout-note}
 
-The exact path provided to `readRDS()` will depend on where the datasets are stored inside the `tests/` folder.
+The `readRDS()` path depends on where the datasets are stored in `tests/`.
 
 :::
 
@@ -1391,7 +1382,7 @@ Shared fixtures can live under the test directory and be located with testthat's
 
 ## Self-study {aria-label="Self-study: Unit testing"}
 
-Examples of R packages that save datasets required for unit testing.
+Packages that save datasets for unit testing:
 
 - [`{ospsuite}`](https://github.com/Open-Systems-Pharmacology/OSPSuite-R/tree/main/tests/data)
 
@@ -1411,7 +1402,7 @@ Exception handling is the next area where duplication can hide. A package needs 
 
 ## Sending signals {.smaller}
 
-Functions use exceptions (messages, warnings, errors) to signal unexpected events. Similar exceptions are often signaled across functions.
+Functions often signal similar exceptions (messages, warnings, and errors).
 
 . . . 
 
@@ -1503,12 +1494,10 @@ exceptions <- list(
 
 ## Why not include the entire validation?
 
-You can move the entire `if()` block to `only_positives_allowed()` and create a new validation function.
+You could, but a message string alone is more general. It can be used:
 
-But this is not done here to address the most general case where:
-
-- the exception message string can be used outside of an `if()` block
-- it can be used not only as a message, but may be as a warning or an error
+- outside an `if()` block
+- in a message, a warning, or an error
 
 :::
 
@@ -1597,7 +1586,7 @@ The validation code and its tests can refer to the shared message helper. That r
 
 ## Testing reusable exceptions {.smaller}
 
-The shared exception function keeps production code DRY, but it also makes one test pattern riskier.
+Sharing the exception function makes one test pattern riskier.
 
 ```{.r filename="test-foo1.R"}
 expect_error(
@@ -1606,11 +1595,11 @@ expect_error(
 )
 ```
 
-If both the function and the test call the same helper, an accidental change to the message can pass silently.
+If the function and its test share a helper, an accidental message change can pass silently.
 
 . . .
 
-Use a snapshot or one direct literal assertion for the helper itself, then reuse the helper everywhere else.
+Test the helper itself with a snapshot or a literal assertion, then reuse it everywhere else.
 
 ```{.r filename="test-exceptions.R"}
 test_that("positive-only message is stable", {
@@ -1699,7 +1688,7 @@ expect_error(
 
 ::: {.column width='50%'}
 
-Since the validation has moved to a new function, you only need to test it once.
+The validation now needs testing only once.
 
 :::
 
@@ -1711,21 +1700,17 @@ The next step is to share the validation behaviour as well as its message. A hel
 
 ## DRY once, DRY multiple times {.smaller}
 
-Exceptions are usually useful only within their package. However, export generic exceptions to reuse them across packages.
-
-DRYing up exceptions in one package does the same for many!
+Export generic exceptions to reuse them across packages.
 
 :::{.callout-note}
 
 ## Why a list?
 
-Storing exceptions in a list is optional - individual functions work too.
+Individual functions work too, but lists offer advantages:
 
-Lists offer advantages:
+- **Simpler `NAMESPACE`**: One export instead of dozens.
 
-- **Simpler `NAMESPACE`**: One export for all exceptions instead of dozens that can overpower the package API.
-
-- **Extendability**: Easily append imported exceptions with package-specific ones (e.g., `exceptions$my_new_exception <- function() {...}`).
+- **Extendability**: Easily add package-specific exceptions to imported ones (e.g., `exceptions$my_new_exception <- function() {...}`).
 
 :::
 
@@ -1735,11 +1720,11 @@ Shared validation helpers can also serve related packages. A named collection pr
 
 ## Self-study {aria-label="Self-study: Exceptions"}
 
-Example of R package that create a list of exception functions and exports it:
+Package that exports a list of exception functions:
 
 [`{ospsuite.utils}`](https://github.com/Open-Systems-Pharmacology/OSPSuite.RUtils/blob/archived_develop/R/messages.R)
 
-Example of R package that imports this list and appends it:
+Package that imports and extends this list:
 
 [`{ospsuite}`](https://github.com/Open-Systems-Pharmacology/OSPSuite-R/blob/main/R/messages.R)
 
@@ -1757,9 +1742,7 @@ The final area is dependency management. A clear location for import declaration
 
 ## Imports {.smaller}
 
-Instead of using `::` to access external package functions (`rlang::warn()`), specify imports explicitly via `#' @importFrom`.
-
-Collect repeated imports in a single file instead of specifying them multiple times.
+If you import external functions via `#' @importFrom` instead of using `::` (`rlang::warn()`), collect the imports in a single file.
 
 . . . 
 
@@ -1816,7 +1799,7 @@ The example collects import declarations in a package-level documentation file i
 
 ## Self-study {aria-label="Self-study: Dependency management"}
 
-Examples of R packages that list the `NAMESPACE` imports in a single file this way.
+Packages that list `NAMESPACE` imports in a single file:
 
 - [`{usethis}`](https://github.com/r-lib/usethis/blob/main/R/usethis-package.R)
 
@@ -1836,7 +1819,7 @@ Across documentation, data, tests, validation, and imports, the aim is the same:
 
 # Advanced {.smaller}
 
-These meta-level topics are beyond this presentation's scope. See these resources to get started:
+Resources on meta-level topics beyond this presentation's scope:
 
 - [DRY GitHub Actions workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
 
